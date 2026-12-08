@@ -1,0 +1,190 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.page {
+    display: grid;
+    grid-template-rows: 25vh minmax(50vh, auto) 25vh;
+    width: 80%;
+    min-height: 100vh;
+    margin: 0 auto;
+    border: 1px solid #222;
+    background: #d6d6d6;
+}
+
+.header {
+    display: grid;
+    grid-template-columns: 75% 25%;
+}
+
+.heading,
+.school-mark,
+.customer-panel,
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heading {
+    color: #ffff00;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    text-align: center;
+    border-bottom: 1px solid #222;
+}
+
+.school-mark {
+    border-left: 1px solid #222;
+    border-bottom: 1px solid #222;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0.75rem;
+}
+
+.school-mark img {
+    display: block;
+    width: min(100%, 200px);
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 40% 60%;
+}
+
+.form-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1rem;
+    border-right: 1px solid #222;
+}
+
+.number-fields {
+    width: min(90%, 360px);
+    margin: 0;
+    padding: 0.5rem 0.75rem 1rem;
+    border: 3px dashed #e22;
+    background: #ffff00;
+}
+
+.number-fields legend {
+    padding: 0 0.35rem;
+    text-align: center;
+}
+
+.field {
+    display: grid;
+    grid-template-columns: minmax(5rem, 1fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.4rem 0;
+}
+
+.field label {
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+}
+
+.field input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid #222;
+    font: inherit;
+}
+
+.submit-button {
+    margin-top: auto;
+    padding: 0.25rem 1rem;
+    border: 1px solid #222;
+    background: #eee;
+    font: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #fff;
+}
+
+.customer-panel {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+.customer-panel h2 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 400;
+}
+
+.customer-panel p {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.result-values {
+    max-width: 100%;
+    align-self: stretch;
+    overflow-wrap: anywhere;
+    padding: 1rem;
+    border: 1px solid #222;
+    background: #eee;
+    line-height: 1.6;
+}
+
+.errors {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: #a00000;
+    text-align: left;
+}
+
+.footer {
+    border-top: 1px solid #222;
+    color: #d22;
+    font-size: 1.5rem;
+}
+
+@media (max-width: 650px) {
+    .page {
+        width: 100%;
+        min-height: 100vh;
+        height: auto;
+        grid-template-rows: minmax(140px, 25vh) minmax(420px, auto) minmax(100px, 20vh);
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(260px, auto) minmax(160px, auto);
+    }
+
+    .form-panel {
+        border-right: 0;
+        border-bottom: 1px solid #222;
+    }
+
+    .number-fields {
+        width: min(100%, 360px);
+    }
+
+    .customer-panel {
+        padding: 1rem;
+    }
+}
